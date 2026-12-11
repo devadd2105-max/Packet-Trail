@@ -1,0 +1,804 @@
+{
+  "file": "samples/practice-day.pcap",
+  "error": "",
+  "packets": 18632,
+  "bytes": 18587776,
+  "start": "2026-11-30 00:53:21 UTC",
+  "end": "2026-11-30 01:53:18 UTC",
+  "duration_seconds": 3597.096,
+  "hosts": 99,
+  "internal_hosts": 85,
+  "external_hosts": 14,
+  "undecoded_packets": 0,
+  "protocols": {
+    "TCP": 17111,
+    "DNS": 1078,
+    "ICMP": 299,
+    "UDP": 112,
+    "ARP": 32
+  },
+  "conversations": 1317,
+  "top_talkers": [
+    {
+      "host": "10.20.0.10",
+      "internal": true,
+      "sent": 6261470,
+      "received": 346481
+    },
+    {
+      "host": "203.0.113.99",
+      "internal": false,
+      "sent": 20918,
+      "received": 6231736
+    },
+    {
+      "host": "10.20.0.12",
+      "internal": true,
+      "sent": 3152346,
+      "received": 616072
+    },
+    {
+      "host": "10.20.0.7",
+      "internal": true,
+      "sent": 5158,
+      "received": 3116826
+    },
+    {
+      "host": "198.51.100.10",
+      "internal": false,
+      "sent": 1472676,
+      "received": 80165
+    },
+    {
+      "host": "198.51.100.13",
+      "internal": false,
+      "sent": 1292124,
+      "received": 75203
+    },
+    {
+      "host": "198.51.100.14",
+      "internal": false,
+      "sent": 1295884,
+      "received": 66991
+    },
+    {
+      "host": "198.51.100.15",
+      "internal": false,
+      "sent": 1277346,
+      "received": 75009
+    }
+  ],
+  "top_dns_names": [
+    [
+      "www.news.example",
+      65
+    ],
+    [
+      "video.example",
+      61
+    ],
+    [
+      "learn.example",
+      59
+    ],
+    [
+      "shop.example",
+      56
+    ],
+    [
+      "docs.example",
+      55
+    ],
+    [
+      "mail.example",
+      54
+    ],
+    [
+      "cdn.example",
+      44
+    ],
+    [
+      "ebb40d648097.telemetry.example",
+      1
+    ],
+    [
+      "e701c5075186.telemetry.example",
+      1
+    ],
+    [
+      "f7ec8060c28d.telemetry.example",
+      1
+    ]
+  ],
+  "top_tls_names": [
+    [
+      "updates.vendor.example",
+      121
+    ],
+    [
+      "www.news.example",
+      65
+    ],
+    [
+      "video.example",
+      61
+    ],
+    [
+      "learn.example",
+      59
+    ],
+    [
+      "shop.example",
+      56
+    ],
+    [
+      "docs.example",
+      55
+    ],
+    [
+      "mail.example",
+      54
+    ],
+    [
+      "cdn-sync.example",
+      21
+    ],
+    [
+      "storage.example",
+      1
+    ]
+  ],
+  "tcp_services": [
+    [
+      "HTTPS",
+      493
+    ],
+    [
+      "SSH",
+      56
+    ],
+    [
+      "HTTP",
+      46
+    ],
+    [
+      "SMB",
+      2
+    ],
+    [
+      "FTP",
+      1
+    ]
+  ],
+  "http_files": [
+    {
+      "ts": 1796000037.373994,
+      "client": "10.20.0.10",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 17757,
+      "sha256": "60644f48a60dcfd186b61bf2c7b1b09619ab35d19294faae7738d3552cadfe17",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796000038.395245,
+      "client": "10.20.0.16",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 12612,
+      "sha256": "4dcf4d54f22d8f4a313ed64321a2755a103b6d67dd7d484178660b169b9144cc",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796000441.846849,
+      "client": "10.20.0.22",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 19834,
+      "sha256": "4898ece6764b505ba005052d33ba144eacc96d421d9befee2094636bfd0cf6f0",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796000449.101695,
+      "client": "10.20.0.16",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 11520,
+      "sha256": "0c1dabf85875d1cfff28b4dab94e91fd0914795e2b6c13cdff9f6c1e38fdbe5f",
+      "magic": ""
+    },
+    {
+      "ts": 1796000521.811251,
+      "client": "10.20.0.19",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 10719,
+      "sha256": "36830e65a2d08ced0917d5b0ba4eaba1a22807f5f0560fa66cfcdeffe6fb22a0",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796000522.447008,
+      "client": "10.20.0.20",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 18789,
+      "sha256": "b2d8838464334591d3ecbe222711ca5ec730f7e138ad36aa0cd1f6be3762b59e",
+      "magic": ""
+    },
+    {
+      "ts": 1796000596.898805,
+      "client": "10.20.0.10",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 11741,
+      "sha256": "d7882c594415fc4f4bea8114aae11ffedee802b769ed03cf4e5322d9cb6d36f3",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796000740.926667,
+      "client": "10.20.0.11",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 7537,
+      "sha256": "3e7f6a4d3368880786a70d629f48d932934707a2dab78d830deee4fc01006bb4",
+      "magic": ""
+    },
+    {
+      "ts": 1796000820.457408,
+      "client": "10.20.0.24",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 3136,
+      "sha256": "868040c3468edd915a451c96ab9214c992aa2dafd548606a47c6ddfd31e33c4e",
+      "magic": ""
+    },
+    {
+      "ts": 1796000822.320296,
+      "client": "10.20.0.15",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 13824,
+      "sha256": "f6cf665f9af8fe22012b9c76d5defeb579bd14b8deca69bf075487926c47aeaa",
+      "magic": ""
+    },
+    {
+      "ts": 1796000877.350607,
+      "client": "10.20.0.26",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 15291,
+      "sha256": "8c501f627f6a0f49a5f2e01e6070a17ddd0ee9db4ee4bf874c875003748edd1c",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796000885.946522,
+      "client": "10.20.0.10",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 17708,
+      "sha256": "ff3c32f5965f8c031ac5be2552d210902c6965e1d2878c618a3bd7b24c9e699b",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796000912.300322,
+      "client": "10.20.0.25",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 19719,
+      "sha256": "5a07f5c4bcb2e0e6055ce36c75a91f6bdd6401f9f77b636ad360840c49bc82b4",
+      "magic": ""
+    },
+    {
+      "ts": 1796000989.904852,
+      "client": "10.20.0.23",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 11740,
+      "sha256": "6c644ac57f2d79eb1a17755bfd27c9ac6f2da378f63ac3df219580940a1f2fcc",
+      "magic": ""
+    },
+    {
+      "ts": 1796001025.347,
+      "client": "10.20.0.20",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 3740,
+      "sha256": "3e6fbf20b968d690480af742ed95d9ab6b0f65b037d9a48651a2b2a30e5074f3",
+      "magic": ""
+    },
+    {
+      "ts": 1796001029.627969,
+      "client": "10.20.0.11",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 13055,
+      "sha256": "faf469c614aa0b6c52c7a19ef77dabac33efd5e901a1a73f6ebc1384b7f19b6f",
+      "magic": ""
+    },
+    {
+      "ts": 1796001064.807711,
+      "client": "10.20.0.25",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 14653,
+      "sha256": "7a6ce1cc3963248d9a8db0df3dfa034264ce209e5e294e472fa65a622faaa58c",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796001080.078133,
+      "client": "10.20.0.13",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 16221,
+      "sha256": "02e2ad5a1da5f8f24c3b98d72d7074d50161c2d5e7c6206c41196bb4f089ae54",
+      "magic": ""
+    },
+    {
+      "ts": 1796001331.082082,
+      "client": "10.20.0.25",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 10545,
+      "sha256": "16f653a18fe11b460b99b6c184fccc573794aeadb62f3218972d5a3623d9bb00",
+      "magic": ""
+    },
+    {
+      "ts": 1796001350.175207,
+      "client": "10.20.0.28",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 15615,
+      "sha256": "14051d361904503433444c94813e57098b3df57b9ac4072f671e8b3052447667",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796001382.908864,
+      "client": "10.20.0.12",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 12069,
+      "sha256": "8de2bb9f2c5d4db52c5bd2ba1440b37a2667a9c3546df65dbd9ef5d24ef79c6b",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796001501.145131,
+      "client": "10.20.0.14",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 8718,
+      "sha256": "7992b858a728b35ea7aafeb30047af7069b28171f4f7dafdf9f1e5e9c63e82d4",
+      "magic": ""
+    },
+    {
+      "ts": 1796001563.801812,
+      "client": "10.20.0.19",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 4545,
+      "sha256": "11d85724eadbf39d52794ebd479bdcdb9ad01061d562a094a3f2257882abd148",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796001673.686366,
+      "client": "10.20.0.26",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 5641,
+      "sha256": "059c70448f33036f4b453f832ed6b495360c7d7ca10c05eea84a826d0a3760a5",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796001783.154505,
+      "client": "10.20.0.23",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 5535,
+      "sha256": "49e85e4e5abb17a078342e1eb26cf2506db57f79eaf9345a41fcc8f3597aa606",
+      "magic": ""
+    },
+    {
+      "ts": 1796001973.460428,
+      "client": "10.20.0.29",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 6082,
+      "sha256": "0aa4c9b9fe24a045f50df14568d9f3f0b5641c85ce3ebcb429837d428a517eb1",
+      "magic": ""
+    },
+    {
+      "ts": 1796002045.621323,
+      "client": "10.20.0.23",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 19246,
+      "sha256": "9dfabc6e6b19422c96d50c8d176be262894a03c79646768c8f5427287aecf89e",
+      "magic": ""
+    },
+    {
+      "ts": 1796002269.462595,
+      "client": "10.20.0.14",
+      "host": "files.example",
+      "path": "/invoice.exe",
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "length": 4116,
+      "sha256": "9bebc96869ada651a7b484a5a32f3013bdd5fea702ed2bc88e4a6ae094d3056f",
+      "magic": "Windows program (MZ)"
+    },
+    {
+      "ts": 1796002297.01524,
+      "client": "10.20.0.12",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 3960,
+      "sha256": "7e37bb07e4878c429d0b0a7e7d034387a64a5c9c3150d128c2d9735e4f7fe52f",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796002410.419459,
+      "client": "10.20.0.18",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 18765,
+      "sha256": "6f53ca9959d1948528d94787759700324fbd3dc6e307c9472b44a3f4b22b6ef8",
+      "magic": ""
+    },
+    {
+      "ts": 1796002444.128103,
+      "client": "10.20.0.15",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 11830,
+      "sha256": "50972021430ac30f178d3f4bcbbb139e6291e627dad6e2bef5c8655c49ac406c",
+      "magic": ""
+    },
+    {
+      "ts": 1796002520.309804,
+      "client": "10.20.0.16",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 17593,
+      "sha256": "885aeaa03cfc7a0731f7802b292bc0ed5a27d2a6c5f5e444a55c76317b94c1bd",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796002590.589165,
+      "client": "10.20.0.20",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 12504,
+      "sha256": "fd362cfd3cc1963296fcfe78415633d06c39ce49b6915727ebb74caec3d19af3",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796002681.006492,
+      "client": "10.20.0.27",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 5474,
+      "sha256": "ae16baca2d20167f11b373b0656f805dad347212db40383ded1daa1501e3b0c4",
+      "magic": ""
+    },
+    {
+      "ts": 1796002715.149207,
+      "client": "10.20.0.13",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 5252,
+      "sha256": "4a30f3371bafb84e08fd66d0d3c01022c540a6a5e6e0f350ef2fbe11c049f4d7",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796002746.741374,
+      "client": "10.20.0.29",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 10509,
+      "sha256": "8642648a53dceb1159c60caa6774e1a7b3397857224f755b002dd78c903610f1",
+      "magic": ""
+    },
+    {
+      "ts": 1796002758.692156,
+      "client": "10.20.0.22",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 19746,
+      "sha256": "1cb05b082d632ddc3c9301d78f9e4daf29847ffa8f3f9d7facc6da6867f8ce80",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796002858.373207,
+      "client": "10.20.0.26",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 18655,
+      "sha256": "c7fcbb26407d922c8891dcba9883641a93d3432195315e4d2e524aa493333755",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796002892.771015,
+      "client": "10.20.0.21",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 4283,
+      "sha256": "ae8fe36ef18fe834d3d994001817e0a064dcfd4ade6205b048739de829a7c17e",
+      "magic": ""
+    },
+    {
+      "ts": 1796003077.600407,
+      "client": "10.20.0.28",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 17371,
+      "sha256": "af8d75b1f8d3db7c3d667c9165dca92d8731365e07c023ed65531992b915018a",
+      "magic": ""
+    },
+    {
+      "ts": 1796003230.327925,
+      "client": "10.20.0.19",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 12883,
+      "sha256": "1da9353bd81b34286d9c8e64a0a07d2f61e4b7bd2b580030b10febd3325014d2",
+      "magic": ""
+    },
+    {
+      "ts": 1796003360.064338,
+      "client": "10.20.0.17",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 13226,
+      "sha256": "7545bc1bb0dffe25147d5266f02e6447554de58873c0d7e3e6dd3aff5153093a",
+      "magic": ""
+    },
+    {
+      "ts": 1796003393.985798,
+      "client": "10.20.0.18",
+      "host": "cdn.example",
+      "path": "/img/banner.png",
+      "status": 200,
+      "content_type": "image/png",
+      "length": 17559,
+      "sha256": "0e8132f76ade71042d95868dbe1afbc0ee7165f78679da768958d70e9f8eeda5",
+      "magic": ""
+    },
+    {
+      "ts": 1796003423.255486,
+      "client": "10.20.0.17",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 11327,
+      "sha256": "d14ffed5c650ecd2651487432a066e2a7f14d78ab876aaa26f126e7b8cd175e4",
+      "magic": "PDF"
+    },
+    {
+      "ts": 1796003492.947645,
+      "client": "10.20.0.29",
+      "host": "cdn.example",
+      "path": "/files/menu.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "length": 16675,
+      "sha256": "d449f2804f66bd701e21f53c6d8b09e4cae9b0ae375d01de64b590099aa1b379",
+      "magic": "PDF"
+    }
+  ],
+  "findings": [
+    {
+      "technique": "T1046",
+      "name": "Network Service Discovery",
+      "severity": "medium",
+      "first": "2026-11-30 00:59:25 UTC",
+      "last": "2026-11-30 00:59:40 UTC",
+      "src": "203.0.113.66",
+      "dst": "10.20.0.5",
+      "summary": "203.0.113.66 tried 183 ports on 10.20.0.5; 3 answered",
+      "next_step": "Check what the scanning address did next: any connection that was answered may be a follow-up.",
+      "evidence": [
+        "open ports seen: 22, 80, 445",
+        "up to 183 new ports within 60 seconds"
+      ]
+    },
+    {
+      "technique": "T1557.002",
+      "name": "Adversary-in-the-Middle: ARP Cache Poisoning",
+      "severity": "high",
+      "first": "2026-11-30 01:04:32 UTC",
+      "last": "2026-11-30 01:52:30 UTC",
+      "src": "02:00:00:00:66:66",
+      "dst": "10.20.0.1",
+      "summary": "2 different machines claimed 10.20.0.1; the latest is 02:00:00:00:66:66",
+      "next_step": "Compare the MAC addresses with the switch's table and the real gateway's MAC.",
+      "evidence": [
+        "02:00:00:00:00:01: 6 ARP claims",
+        "02:00:00:00:66:66: 20 ARP claims"
+      ]
+    },
+    {
+      "technique": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols (beaconing)",
+      "severity": "high",
+      "first": "2026-11-30 01:11:46 UTC",
+      "last": "2026-11-30 01:51:56 UTC",
+      "src": "10.20.0.25",
+      "dst": "192.0.2.77",
+      "summary": "10.20.0.25 contacted 192.0.2.77 (cdn-sync.example) on port 443 every 120 seconds",
+      "next_step": "Find the process on the client that makes these connections.",
+      "evidence": [
+        "21 connections, timing varies by 2%",
+        "no other machine in the capture talks to this address on this schedule"
+      ]
+    },
+    {
+      "technique": "T1040",
+      "name": "Network Sniffing (credentials exposed)",
+      "severity": "medium",
+      "first": "2026-11-30 01:15:34 UTC",
+      "last": "2026-11-30 01:15:34 UTC",
+      "src": "10.20.0.19",
+      "dst": "10.20.0.6",
+      "summary": "FTP sign-in for user 'ravi' sent unencrypted to 10.20.0.6",
+      "next_step": "Move this service to an encrypted version (SFTP, HTTPS) and change the exposed password.",
+      "evidence": [
+        "password of 11 characters visible to anyone on the path"
+      ]
+    },
+    {
+      "technique": "T1071.004",
+      "name": "Application Layer Protocol: DNS (tunnelling)",
+      "severity": "high",
+      "first": "2026-11-30 01:17:28 UTC",
+      "last": "2026-11-30 01:21:51 UTC",
+      "src": "10.20.0.17",
+      "dst": "exfil-demo.example",
+      "summary": "10.20.0.17 asked for 71 different random-looking names under exfil-demo.example",
+      "next_step": "Look at the domain's registration and block it at the resolver if nobody owns it.",
+      "evidence": [
+        "average name length 41 characters, randomness 4.38 bits per character",
+        "query types: TXT 71",
+        "example: 2uer5yg4fsx3uw5yitczyt2fubpoqf4xwaoyvpn7.t.exfil-demo.example"
+      ]
+    },
+    {
+      "technique": "T1018",
+      "name": "Remote System Discovery",
+      "severity": "low",
+      "first": "2026-11-30 01:24:46 UTC",
+      "last": "2026-11-30 01:24:52 UTC",
+      "src": "10.20.0.28",
+      "dst": "59 hosts",
+      "summary": "10.20.0.28 pinged 59 different addresses",
+      "next_step": "Find out what owns the sweeping address and whether this is an approved inventory tool.",
+      "evidence": [
+        "up to 59 within 60 seconds"
+      ]
+    },
+    {
+      "technique": "T1048",
+      "name": "Exfiltration Over Alternative Protocol",
+      "severity": "medium",
+      "first": "2026-11-30 01:29:22 UTC",
+      "last": "2026-11-30 01:29:24 UTC",
+      "src": "10.20.0.10",
+      "dst": "203.0.113.99",
+      "summary": "10.20.0.10 sent 6.0 MB to 203.0.113.99 on port 443",
+      "next_step": "Find out what was sent and whether the destination is a known business service.",
+      "evidence": [
+        "received 20 KB back over 2 seconds"
+      ]
+    },
+    {
+      "technique": "T1110",
+      "name": "Brute Force",
+      "severity": "high",
+      "first": "2026-11-30 01:30:05 UTC",
+      "last": "2026-11-30 01:32:20 UTC",
+      "src": "203.0.113.70",
+      "dst": "10.20.0.5",
+      "summary": "203.0.113.70 opened 52 SSH sessions to 10.20.0.5",
+      "next_step": "Check the server's own sign-in log for a success from this address; block it if not expected.",
+      "evidence": [
+        "up to 48 within 120 seconds"
+      ]
+    },
+    {
+      "technique": "T1105",
+      "name": "Ingress Tool Transfer",
+      "severity": "high",
+      "first": "2026-11-30 01:31:09 UTC",
+      "last": "2026-11-30 01:31:09 UTC",
+      "src": "10.20.0.14",
+      "dst": "198.51.100.88",
+      "summary": "10.20.0.14 downloaded a Windows program (MZ) from http://files.example/invoice.exe",
+      "next_step": "Check the file's hash against threat intelligence and find where it was saved.",
+      "evidence": [
+        "SHA-256 9bebc96869ada651a7b484a5a32f3013bdd5fea702ed2bc88e4a6ae094d3056f",
+        "4116 bytes, labelled 'application/octet-stream'"
+      ]
+    }
+  ]
+}

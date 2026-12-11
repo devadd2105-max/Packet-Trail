@@ -1,0 +1,249 @@
+{
+ "name": "Packet-Trail",
+ "slug": "packet-trail",
+ "repo": "devadd2105-max/Packet-Trail",
+ "tagline": "Reads a packet capture and tells you what happened, in time order",
+ "banner_tagline": "Packet captures in, a timeline of what happened out",
+ "summary": "Packet-Trail reads a .pcap or .pcapng file, rebuilds the conversations inside it, and explains what happened: who talked to whom, what names were looked up, what files moved, and which of nine attack patterns showed up, each mapped to MITRE ATT&CK with a next step. Python 3.10+ with no other packages.",
+ "chips": [
+  "Network forensics",
+  "pcap / pcapng",
+  "MITRE ATT&CK",
+  "Python stdlib only"
+ ],
+ "stats": [
+  {
+   "value": "108/109",
+   "label": "attacks found",
+   "note": "on 40 held-out practice days"
+  },
+  {
+   "value": "2,556",
+   "label": "public captures",
+   "note": "Wireshark test suite, no crashes"
+  },
+  {
+   "value": "2,533",
+   "label": "match dpkt",
+   "note": "of 2,549 files compared"
+  },
+  {
+   "value": "0/6",
+   "label": "evasions caught",
+   "note": "listed openly below"
+  }
+ ],
+ "sections": [
+  {
+   "id": "finds",
+   "title": "what it finds",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Technique",
+      "What Packet-Trail looks for"
+     ],
+     "rows": [
+      [
+       "T1046 Service discovery",
+       "15+ ports on one host in 60 s, at least half unanswered"
+      ],
+      [
+       "T1018 System discovery",
+       "Pings to 15+ addresses in 60 s"
+      ],
+      [
+       "T1110 Brute force",
+       "10+ sessions to a sign-in port in 120 s, or 5+ FTP login failures"
+      ],
+      [
+       "T1040 Clear-text credentials",
+       "HTTP Basic, FTP and Telnet sign-ins (passwords kept as a length only)"
+      ],
+      [
+       "T1071.004 DNS tunnelling",
+       "20+ long, random-looking names under one domain"
+      ],
+      [
+       "T1071.001 Beaconing",
+       "6+ connections at a steady interval, unless 3+ machines share the schedule"
+      ],
+      [
+       "T1105 Tool transfer",
+       "A Windows or Linux program in an HTTP download, with its SHA-256"
+      ],
+      [
+       "T1557.002 ARP poisoning",
+       "One IP address claimed by two or more MACs"
+      ],
+      [
+       "T1048 Exfiltration",
+       "5 MB+ sent out, at least 5 times what came back"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "title": "run it",
+   "blocks": [
+    {
+     "type": "code",
+     "lines": [
+      "# a labelled practice capture, the same every time",
+      "$ python -m packettrail simulate day.pcap --seed 1 --truth day.truth.json",
+      "$ python -m packettrail scan day.pcap",
+      "$ python -m packettrail scan day.pcap --format html -o report.html",
+      "# score the rules on days they were not tuned on",
+      "$ python -m packettrail evaluate heldout"
+     ]
+    },
+    {
+     "type": "log",
+     "items": [
+      {
+       "tag": "warn",
+       "label": "00:54:43",
+       "text": "T1557.002 2 different machines claimed 10.20.0.1"
+      },
+      {
+       "tag": "warn",
+       "label": "01:09:08",
+       "text": "T1071.001 10.20.0.24 contacted 192.0.2.77 every 30 seconds"
+      },
+      {
+       "tag": "warn",
+       "label": "01:16:09",
+       "text": "T1110 203.0.113.70 opened 54 SSH sessions to 10.20.0.5"
+      },
+      {
+       "tag": "info",
+       "label": "01:29:36",
+       "text": "T1040 FTP sign-in for user 'alice' sent unencrypted"
+      },
+      {
+       "tag": "warn",
+       "label": "01:55:30",
+       "text": "T1046 203.0.113.67 tried 183 ports on 10.20.0.5; 3 answered"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "results",
+   "title": "results",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Test",
+      "Days or files",
+      "Result"
+     ],
+     "num": [
+      1
+     ],
+     "rows": [
+      [
+       "Practice days used while writing the rules",
+       "20",
+       "71 of 71 found, 0 false alarms"
+      ],
+      [
+       "Held-out practice days, run once",
+       "40",
+       "108 of 109 found, 2 false alarms, 0 on quiet days"
+      ],
+      [
+       "Wireshark public test captures",
+       "2,556",
+       "283,533 packets in 3.2 s, no crashes"
+      ],
+      [
+       "Same packets and connections as dpkt",
+       "2,549",
+       "2,533 agree; 11 are MPLS, which is not decoded"
+      ],
+      [
+       "Deliberately damaged files",
+       "3,000",
+       "No unhandled errors"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Each practice day is two hours of a 20-machine office with normal noise built in: a software updater on a shared clock, NTP, monitoring pings, an admin's SSH and a backup. Every day is also run with no attacks to count false alarms."
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "title": "honest limits",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Case",
+      "Result"
+     ],
+     "rows": [
+      [
+       "Slow port scan, 1 port per 10 s",
+       "missed"
+      ],
+      [
+       "Beacon with 40% jitter",
+       "missed"
+      ],
+      [
+       "DNS tunnel with 10-letter labels",
+       "missed"
+      ],
+      [
+       "4 MB upload",
+       "missed"
+      ],
+      [
+       "Program downloaded over HTTPS",
+       "missed"
+      ],
+      [
+       "SSH guessing, 1 try a minute",
+       "missed"
+      ],
+      [
+       "VPN client checking in every 25 s (harmless)",
+       "flagged"
+      ],
+      [
+       "Nightly 8 MB cloud backup (harmless)",
+       "flagged"
+      ],
+      [
+       "IT inventory ping (harmless)",
+       "flagged"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Every rule is a threshold, so a careful attacker can stay under it and normal tools can cross it. Encrypted traffic shows only sizes, timing and the TLS server name. **Findings are leads to check, not proof.**"
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "safety",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Packet-Trail only reads files and never sends packets. The simulator uses private addresses and documentation ranges (RFC 5737), every name ends in `.example`, and the planted program is `MZ` plus filler bytes with no code."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "attack": "scan",
+    "technique": "T1046",
+    "src": "203.0.113.66",
+    "dst": "10.20.0.5"
+  },
+  {
+    "attack": "brute",
+    "technique": "T1110",
+    "src": "203.0.113.70",
+    "dst": "10.20.0.5"
+  },
+  {
+    "attack": "ftp",
+    "technique": "T1040",
+    "src": "10.20.0.19",
+    "dst": "10.20.0.6"
+  },
+  {
+    "attack": "dns_tunnel",
+    "technique": "T1071.004",
+    "src": "10.20.0.17",
+    "dst": "exfil-demo.example"
+  },
+  {
+    "attack": "beacon",
+    "technique": "T1071.001",
+    "src": "10.20.0.25",
+    "dst": "192.0.2.77"
+  },
+  {
+    "attack": "download",
+    "technique": "T1105",
+    "src": "10.20.0.14",
+    "dst": "198.51.100.88"
+  },
+  {
+    "attack": "arp",
+    "technique": "T1557.002",
+    "src": "02:00:00:00:66:66",
+    "dst": "10.20.0.1"
+  },
+  {
+    "attack": "exfil",
+    "technique": "T1048",
+    "src": "10.20.0.10",
+    "dst": "203.0.113.99"
+  },
+  {
+    "attack": "sweep",
+    "technique": "T1018",
+    "src": "10.20.0.28",
+    "dst": "10.20.1.0/24"
+  }
+]

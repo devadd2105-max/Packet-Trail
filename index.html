@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packet-Trail: Reads a packet capture and tells you what happened, in time order</title>
+<meta name="description" content="Packet-Trail reads a .pcap or .pcapng file, rebuilds the conversations inside it, and explains what happened: who talked to whom, what names were looked up, what files moved, and which of nine attack patterns showed up, each mapped to MITRE ATT&amp;CK with a next step. Python 3.10+ with no other packages.">
+<meta name="author" content="Balamurugan Devadarshan">
+<meta name="theme-color" content="#060b1f">
+<meta property="og:title" content="Packet-Trail: Reads a packet capture and tells you what happened, in time order">
+<meta property="og:description" content="Packet-Trail reads a .pcap or .pcapng file, rebuilds the conversations inside it, and explains what happened: who talked to whom, what names were looked up, what files moved, and which of nine attack patterns showed up, each mapped to MITRE ATT&amp;CK with a next step. Python 3.10+ with no other packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/terminal.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="who" href="https://devadd2105-max.github.io/"><span class="logo">BD</span><span><b>devadarshan</b>@sec:~/packet-trail</span></a>
+  <nav class="nav" aria-label="On this page"><a href="#finds">what it finds</a><a href="#run">run it</a><a href="#results">results</a><a href="#limits">honest limits</a><a href="#safety">safety</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="term">
+    <div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>~/packet-trail — bash</span></div>
+    <div class="body">
+      <p class="prompt" aria-hidden="true"><b>$</b> ./packet-trail --about<span class="cursor"></span></p>
+      <h1>Packet-Trail</h1>
+      <p class="tagline">Reads a packet capture and tells you what happened, in time order</p>
+      <p class="summary">Packet-Trail reads a .pcap or .pcapng file, rebuilds the conversations inside it, and explains what happened: who talked to whom, what names were looked up, what files moved, and which of nine attack patterns showed up, each mapped to MITRE ATT&amp;CK with a next step. Python 3.10+ with no other packages.</p>
+      <ul class="chips" aria-label="ATT&amp;CK techniques and tools"><li>Network forensics</li><li>pcap / pcapng</li><li>MITRE ATT&amp;CK</li><li>Python stdlib only</li></ul>
+      <div class="actions">
+        <a class="btn pri" href="https://github.com/devadd2105-max/Packet-Trail">View the code</a>
+        <a class="btn sec" href="#run">Run it</a>
+      </div>
+    </div>
+  </div>
+  <ul class="stats" aria-label="Key results"><li class="stat"><div class="v">108/109</div><div class="l">attacks found</div><div class="n">on 40 held-out practice days</div></li><li class="stat"><div class="v">2,556</div><div class="l">public captures</div><div class="n">Wireshark test suite, no crashes</div></li><li class="stat"><div class="v">2,533</div><div class="l">match dpkt</div><div class="n">of 2,549 files compared</div></li><li class="stat"><div class="v">0/6</div><div class="l">evasions caught</div><div class="n">listed openly below</div></li></ul>
+  <section id="finds" aria-labelledby="h-finds"><h2 id="h-finds">what it finds</h2><div class="tbl"><table><thead><tr><th scope="col">Technique</th><th scope="col">What Packet-Trail looks for</th></tr></thead><tbody><tr><td>T1046 Service discovery</td><td>15+ ports on one host in 60 s, at least half unanswered</td></tr><tr><td>T1018 System discovery</td><td>Pings to 15+ addresses in 60 s</td></tr><tr><td>T1110 Brute force</td><td>10+ sessions to a sign-in port in 120 s, or 5+ FTP login failures</td></tr><tr><td>T1040 Clear-text credentials</td><td>HTTP Basic, FTP and Telnet sign-ins (passwords kept as a length only)</td></tr><tr><td>T1071.004 DNS tunnelling</td><td>20+ long, random-looking names under one domain</td></tr><tr><td>T1071.001 Beaconing</td><td>6+ connections at a steady interval, unless 3+ machines share the schedule</td></tr><tr><td>T1105 Tool transfer</td><td>A Windows or Linux program in an HTTP download, with its SHA-256</td></tr><tr><td>T1557.002 ARP poisoning</td><td>One IP address claimed by two or more MACs</td></tr><tr><td>T1048 Exfiltration</td><td>5 MB+ sent out, at least 5 times what came back</td></tr></tbody></table></div></section><section id="run" aria-labelledby="h-run"><h2 id="h-run">run it</h2><pre><code><span class="cm"># a labelled practice capture, the same every time</span>
+<span class="p">$ </span>python -m packettrail simulate day.pcap --seed 1 --truth day.truth.json
+<span class="p">$ </span>python -m packettrail scan day.pcap
+<span class="p">$ </span>python -m packettrail scan day.pcap --format html -o report.html
+<span class="cm"># score the rules on days they were not tuned on</span>
+<span class="p">$ </span>python -m packettrail evaluate heldout</code></pre><ul class="log"><li><span class="tag warn">00:54:43</span><span>T1557.002 2 different machines claimed 10.20.0.1</span></li><li><span class="tag warn">01:09:08</span><span>T1071.001 10.20.0.24 contacted 192.0.2.77 every 30 seconds</span></li><li><span class="tag warn">01:16:09</span><span>T1110 203.0.113.70 opened 54 SSH sessions to 10.20.0.5</span></li><li><span class="tag info">01:29:36</span><span>T1040 FTP sign-in for user 'alice' sent unencrypted</span></li><li><span class="tag warn">01:55:30</span><span>T1046 203.0.113.67 tried 183 ports on 10.20.0.5; 3 answered</span></li></ul></section><section id="results" aria-labelledby="h-results"><h2 id="h-results">results</h2><div class="tbl"><table><thead><tr><th scope="col">Test</th><th scope="col">Days or files</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Practice days used while writing the rules</td><td class="num">20</td><td>71 of 71 found, 0 false alarms</td></tr><tr><td>Held-out practice days, run once</td><td class="num">40</td><td>108 of 109 found, 2 false alarms, 0 on quiet days</td></tr><tr><td>Wireshark public test captures</td><td class="num">2,556</td><td>283,533 packets in 3.2 s, no crashes</td></tr><tr><td>Same packets and connections as dpkt</td><td class="num">2,549</td><td>2,533 agree; 11 are MPLS, which is not decoded</td></tr><tr><td>Deliberately damaged files</td><td class="num">3,000</td><td>No unhandled errors</td></tr></tbody></table></div><p>Each practice day is two hours of a 20-machine office with normal noise built in: a software updater on a shared clock, NTP, monitoring pings, an admin's SSH and a backup. Every day is also run with no attacks to count false alarms.</p></section><section id="limits" aria-labelledby="h-limits"><h2 id="h-limits">honest limits</h2><div class="tbl"><table><thead><tr><th scope="col">Case</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Slow port scan, 1 port per 10 s</td><td>missed</td></tr><tr><td>Beacon with 40% jitter</td><td>missed</td></tr><tr><td>DNS tunnel with 10-letter labels</td><td>missed</td></tr><tr><td>4 MB upload</td><td>missed</td></tr><tr><td>Program downloaded over HTTPS</td><td>missed</td></tr><tr><td>SSH guessing, 1 try a minute</td><td>missed</td></tr><tr><td>VPN client checking in every 25 s (harmless)</td><td>flagged</td></tr><tr><td>Nightly 8 MB cloud backup (harmless)</td><td>flagged</td></tr><tr><td>IT inventory ping (harmless)</td><td>flagged</td></tr></tbody></table></div><div class="callout">Every rule is a threshold, so a careful attacker can stay under it and normal tools can cross it. Encrypted traffic shows only sizes, timing and the TLS server name. <strong>Findings are leads to check, not proof.</strong></div></section><section id="safety" aria-labelledby="h-safety"><h2 id="h-safety">safety</h2><p>Packet-Trail only reads files and never sends packets. The simulator uses private addresses and documentation ranges (RFC 5737), every name ends in <code>.example</code>, and the planted program is <code>MZ</code> plus filler bytes with no code.</p></section>
+</main>
+<footer><div class="wrap">
+  <span>Built by Balamurugan <b>Devadarshan</b></span>
+  <span><a href="https://devadd2105-max.github.io/">Portfolio</a> · <a href="https://github.com/devadd2105-max/Packet-Trail">Source on GitHub</a></span>
+</div></footer>
+</body>
+</html>

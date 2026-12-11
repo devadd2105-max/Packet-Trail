@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Packet-Trail: Packet captures in, a timeline of what happened out">
+<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}.s{font-family:Manrope,'Segoe UI',Arial,sans-serif}</style>
+<rect width="1200" height="320" rx="18" fill="#060b1f"/>
+<rect x="1" y="1" width="1198" height="318" rx="17" fill="none" stroke="#27387a" stroke-width="2"/>
+<path d="M1 18a17 17 0 0 1 17-17h1164a17 17 0 0 1 17 17v29H1z" fill="#101a42"/>
+<circle cx="30" cy="24" r="6.5" fill="#ff8a8a"/><circle cx="52" cy="24" r="6.5" fill="#fdc500"/><circle cx="74" cy="24" r="6.5" fill="#8aa0ff"/>
+<text x="100" y="29" class="m" font-size="14" fill="#8f9dd8">~/packet-trail — bash</text>
+<text x="64" y="98" class="m" font-size="20" fill="#8aa0ff"><tspan fill="#fdc500">$</tspan> ./packet-trail --about</text>
+<text x="64" y="168" class="m" font-size="58" font-weight="700" fill="#fdc500">Packet-Trail</text>
+<text x="64" y="214" class="s" font-size="24" fill="#e8edff">Packet captures in, a timeline of what happened out</text>
+<rect x="64" y="244" width="169" height="28" rx="14" fill="#1236d6" fill-opacity=".28" stroke="#27387a"/><text x="148.5" y="263" text-anchor="middle" class="m" font-size="14" fill="#b3c1ff">Network forensics</text><rect x="243" y="244" width="133" height="28" rx="14" fill="#1236d6" fill-opacity=".28" stroke="#27387a"/><text x="309.5" y="263" text-anchor="middle" class="m" font-size="14" fill="#b3c1ff">pcap / pcapng</text><rect x="386" y="244" width="124" height="28" rx="14" fill="#1236d6" fill-opacity=".28" stroke="#27387a"/><text x="448.0" y="263" text-anchor="middle" class="m" font-size="14" fill="#b3c1ff">MITRE ATT&amp;CK</text><rect x="520" y="244" width="178" height="28" rx="14" fill="#1236d6" fill-opacity=".28" stroke="#27387a"/><text x="609.0" y="263" text-anchor="middle" class="m" font-size="14" fill="#b3c1ff">Python stdlib only</text>
+<text x="1136" y="296" text-anchor="end" class="m" font-size="14" fill="#8f9dd8">Balamurugan <tspan fill="#fdc500" font-weight="700">Devadarshan</tspan></text>
+</svg>
